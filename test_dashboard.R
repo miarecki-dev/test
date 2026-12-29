@@ -1,7 +1,8 @@
 library(shiny)
 
-data <- read.csv("sample_data.csv")
+data <- read.csv("sample_data.csv") # adding a comment
 
+# this is what makes the UI 
 ui <- fluidPage(
   titlePanel("Sample RSR Dashboard"),
   sidebarLayout(
@@ -17,7 +18,8 @@ ui <- fluidPage(
   )
 )
 
-server <- function(input, output) {
+# here is where the server starts
+server <- function(input, output) { 
 
   filtered <- reactive({
     subset(data, year == as.integer(input$year))
